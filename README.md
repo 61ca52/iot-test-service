@@ -14,7 +14,7 @@ only the HTTP management API on port 8664 is published to the host.
 
 - **OpenVPN client**: joins an APN tunnel so test devices reach the services
   without going through the public internet.
-- **Echo and mirror services**: UDP, TCP, TLS, DTLS, HTTP, HTTPS — each binds
+- **Echo and mirror services**: UDP, TCP, TLS, DTLS, HTTP, HTTPS. Each binds
   `0.0.0.0` inside the container and is reachable only via the tunnel.
 - **HTTP management API**: overview, configuration, status, per-service
   dashboards, CSV export, CA downloads (port 8664).
@@ -194,9 +194,9 @@ devices (e.g. Quectel BC660K-GL) can negotiate at all.
 
 ## Companion firmware
 
-The following Mbed CE projects are designed to talk to this testbed. The
-shared test library drives the echo and mirror endpoints; the per-modem app
-repos wire it up to a specific cellular driver and target board.
+The Mbed CE projects below talk to this testbed. The shared test library
+drives the echo and mirror endpoints exposed here; the per-modem EVKIT apps
+adapt it to a specific cellular driver and target board.
 
 - [mbed-ce-cellular-test](https://github.com/61ca52/mbed-ce-cellular-test) —
   reusable test library: exercises UDP / TCP / TLS / DTLS / HTTP / HTTPS
