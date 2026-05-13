@@ -1,0 +1,51 @@
+# Default: treat as text, auto-detect, normalize to LF in the repo.
+* text=auto eol=lf
+
+# Source
+*.cs       text diff=csharp
+*.csproj   text
+*.sln      text eol=crlf
+*.props    text
+*.targets  text
+*.config   text
+*.json     text
+*.xml      text
+*.yml      text
+*.yaml     text
+*.md       text
+*.txt      text
+*.editorconfig text
+
+# Shell / container
+*.sh         text eol=lf
+Dockerfile   text eol=lf
+*.dockerfile text eol=lf
+
+# Windows scripts
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+
+# Certificates / keys: text but never munge line endings
+*.pem text eol=lf
+*.crt text eol=lf
+*.key text eol=lf
+*.csr text eol=lf
+
+# Binary
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.gif  binary
+*.ico  binary
+*.pdf  binary
+*.zip  binary
+*.gz   binary
+*.tar  binary
+*.dll  binary
+*.exe  binary
+*.pdb  binary
+*.so   binary
+*.dylib binary
+*.pfx  binary
+*.p12  binary

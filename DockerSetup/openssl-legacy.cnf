@@ -1,0 +1,29 @@
+# OpenSSL configuration for IoT Test Services
+# Lowers the default security level from 2 to 1 to enable legacy cipher suites
+# required by constrained IoT devices (e.g., BC660K-GL NB-IoT modem).
+#
+# BC660K-GL only supports static-RSA cipher suites:
+#   TLS_RSA_WITH_AES_128_CBC_SHA (0x002F)
+#   TLS_RSA_WITH_AES_256_CBC_SHA (0x0035)
+#   TLS_RSA_WITH_3DES_EDE_CBC_SHA (0x000A)
+#
+# At SECLEVEL=2 (Ubuntu noble default), static RSA key exchange is disabled.
+# SECLEVEL=1 re-enables it while still blocking truly broken primitives (MD5, <1024-bit RSA).
+
+openssl_conf = openssl_init
+
+[openssl_init]
+ssl_conf = ssl_sect
+providers = provider_sect
+
+[provider_sect]
+default = default_sect
+
+[default_sect]
+activate = 1
+
+[ssl_sect]
+system_default = system_default_sect
+
+[system_default_sect]
+CipherString = DEFAULT:@SECLEVEL=1

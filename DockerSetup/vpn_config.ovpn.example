@@ -1,0 +1,40 @@
+client
+nobind
+dev tun
+# Replace with the remote supplied by your VPN / APN provider.
+# Example for 1NCE managed IoT connectivity (tested and known to work):
+#   remote <user>.openvpn.1nce.com 1194 udp
+remote <user>.vpn.example.com 1194 udp
+data-ciphers AES-256-GCM:AES-128-GCM
+remote-cert-tls server
+auth-nocache
+key-direction 1
+tun-mtu 1400
+
+# Add your <key>, <cert>, and <ca> sections here
+# These should be provided by your VPN provider
+
+<key>
+# -----BEGIN PRIVATE KEY-----
+# Your private key here
+# -----END PRIVATE KEY-----
+</key>
+
+<cert>
+# -----BEGIN CERTIFICATE-----
+# Your certificate here
+# -----END CERTIFICATE-----
+</cert>
+
+<ca>
+# -----BEGIN CERTIFICATE-----
+# Your CA certificate here
+# -----END CERTIFICATE-----
+</ca>
+
+<tls-crypt>
+# -----BEGIN OpenVPN Static key V1-----
+# Your TLS-crypt key here
+# -----END OpenVPN Static key V1-----
+</tls-crypt>
+

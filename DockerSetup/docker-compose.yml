@@ -1,0 +1,45 @@
+version: '3.8'
+
+services:
+  iot-test-services:
+    build:
+      # Build from the repository root so the multi-project solution is available
+      context: ..
+      dockerfile: DockerSetup/Dockerfile
+    image: iot-test-services:latest
+    container_name: iot-test-services
+    # Required for VPN tunnel creation
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    ports:
+      # HTTP management API exposed externally
+      - "8664:8664"
+      # Echo services only accessible via VPN tunnel
+      # Uncomment if you want to expose them externally (NOT recommended)
+      # - "5001:5001/udp"  # UDP echo
+      # - "5002:5002"      # TCP echo
+      # - "5003:5003"      # TLS echo
+      # - "5004:5004/udp"  # DTLS echo
+      # - "80:80"      # HTTP echo
+      # - "443:443"      # HTTPS echo
+    volumes:
+      # Mount VPN config if you want to update it without rebuild
+      - ./vpn_config.ovpn:/app/vpn_config.ovpn:ro
+      # Optional: persist VPN logs
+      - ./logs:/var/log
+      # Persist SQLite test data for dashboards and CSV export
+      - ./data:/app/data
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Production
+      - ASPNETCORE_URLS=http://0.0.0.0:8664
+    restart: unless-stopped
+    healthcheck:
+      # Healthy only when the .NET host is up and OpenVPN reports State == "connected"
+      test: ["CMD-SHELL", "curl -fsS http://localhost:8664/status | grep -q '\"State\":\"connected\"'"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
